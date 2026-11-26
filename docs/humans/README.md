@@ -290,6 +290,20 @@ use std::{
     sync::Mutex,
 };
 
+#[test]
+fn hex_path_decoding_preserves_bytes_and_rejects_malformed_pairs() {
+    use crate::native_codec::unhex;
+
+    assert_eq!(unhex("").unwrap(), Vec::<u8>::new());
+    assert_eq!(unhex("aBcdEF00").unwrap(), [0xab, 0xcd, 0xef, 0x00]);
+    for malformed in ["1", "123", "g0", "0g", "é"] {
+        assert!(matches!(
+            unhex(malformed),
+            Err(JournalError::CorruptState("hex path"))
+        ));
+    }
+}
+
 fn object(byte: u8) -> JournalObject {
     JournalObject::from_bytes([byte])
 }
