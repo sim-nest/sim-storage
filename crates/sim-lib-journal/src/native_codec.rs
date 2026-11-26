@@ -1,3 +1,8 @@
+// SPDX-License-Identifier: MPL-2.0
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
 use crate::{JournalEntry, JournalError, JournalHead, StoredDatumRef};
 use sha2::{Digest, Sha256};
 use sim_kernel::{ContentId, Datum, Symbol};
@@ -453,11 +458,12 @@ pub(crate) fn hex(bytes: &[u8]) -> String {
 }
 
 pub(crate) fn unhex(text: &str) -> Result<Vec<u8>, JournalError> {
-    if !text.len().is_multiple_of(2) {
+    let (pairs, remainder) = text.as_bytes().as_chunks::<2>();
+    if !remainder.is_empty() {
         return Err(JournalError::CorruptState("hex path"));
     }
-    text.as_bytes()
-        .chunks_exact(2)
+    pairs
+        .iter()
         .map(|pair| {
             let high = (pair[0] as char)
                 .to_digit(16)

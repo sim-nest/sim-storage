@@ -1,3 +1,8 @@
+// SPDX-License-Identifier: MPL-2.0
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
 //! Provider-neutral relation command grammar and authority model.
 
 use super::*;
@@ -213,13 +218,14 @@ fn usage() -> CommandError {
 struct Options(Vec<(String, String)>);
 impl Options {
     fn parse(args: &[String]) -> Result<Self, CommandError> {
-        if !args.len().is_multiple_of(2) {
+        let (pairs, remainder) = args.as_chunks::<2>();
+        if !remainder.is_empty() {
             return Err(CommandError::new(
                 "every relation option requires one value",
             ));
         }
         let mut out = Vec::new();
-        for pair in args.chunks_exact(2) {
+        for pair in pairs {
             if !pair[0].starts_with("--") {
                 return Err(CommandError::new(format!(
                     "unexpected argument: {}",
