@@ -20,7 +20,7 @@ default = []
 fault-injection = []
 
 [dependencies]
-sha2 = "0.10"
+sha2 = "0.11"
 sim-kernel = { version = "0.4.0" }
 sim-storage-port = { version = "0.2.1", path = "../sim-storage-port" }
 thiserror = "2"
