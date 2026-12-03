@@ -1,6 +1,6 @@
 [package]
 name = "sim-lib-relation-cli"
-version = "0.1.1"
+version = "0.1.2"
 edition.workspace = true
 license.workspace = true
 description = "Loadable, checked relational command surface for SIM."

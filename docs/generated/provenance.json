@@ -4,7 +4,7 @@
     "executable": {
       "lock_sha256": "de3cf584352514646909797b8454326e8ba4d3d90bf87ed7c3592ae971073678",
       "package": "simdoc",
-      "source_sha256": "d7cf28ffbfd68c31cecdf43041010a396a19cc76ddf90f4f0b6dbecbbedc599b",
+      "source_sha256": "948b6397ad839653ec700158f6e7cb3a948d5a752647e835914891f5cbeff652",
       "version": "0.1.0"
     },
     "operation": "repo-contract --repo .",
@@ -20,18 +20,18 @@
       }
     }
   },
-  "generation_timestamp": "2026-11-07T18:25:14+01:00",
+  "generation_timestamp": "2026-11-26T05:58:40+01:00",
   "generator": "xtask repo-contract v1",
-  "git_commit": "bd08bc0402fcf8f3947596b1264c6383449bfb93",
+  "git_commit": "22c2a2d6cdd1ea42f1a41e0bbe3e9dbd4bdc5ecf",
   "regeneration_command": "cargo run -p xtask -- simdoc",
   "repo": "sim-storage",
   "schema": "sim.provenance.v1",
-  "source_commit": "bd08bc0402fcf8f3947596b1264c6383449bfb93",
+  "source_commit": "22c2a2d6cdd1ea42f1a41e0bbe3e9dbd4bdc5ecf",
   "source_remote": "https://github.com/sim-nest/sim-storage",
   "validation_commands": [
     "cargo run -p xtask -- simdoc --check"
   ],
-  "workspace_hash": "4d63ccfc4b1cda2a",
+  "workspace_hash": "1d4a86f4c9fd34e4",
   "workspace_hash_algorithm": "fnv1a64",
   "workspace_hash_input_count": 144,
   "workspace_hash_inputs": [
